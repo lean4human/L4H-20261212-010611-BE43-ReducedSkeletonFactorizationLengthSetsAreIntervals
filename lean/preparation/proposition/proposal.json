@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An element of $S^\\sharp$ is a pair $(P,f)$, where $P=\\sum_{t\\in\\mathbb{R}}c_t(P)x^t$ is a nonzero finite formal sum with coefficients in $\\mathbb{N}=\\{0,1,2,\\ldots\\}$ and $c_t(P)=c_{-t}(P)$ for every real $t$.",
+      "id": "carrier",
+      "lean_fragment": "  let valid : (AddMonoidAlgebra ℕ ℝ × ℕ) → Prop := fun a =>\n    a.1 ≠ 0 ∧\n    (∀ t : ℝ, a.1.coeff t = a.1.coeff (-t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of fixed points $f\\in\\mathbb{N}$ satisfies $f\\le c_0(P)$ and $f\\equiv c_0(P)\\pmod 2$.",
+      "id": "fixed-point-count",
+      "lean_fragment": "    a.2 ≤ a.1.coeff 0 ∧\n    a.2 % 2 = a.1.coeff 0 % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product is $(P,f)(Q,g)=(PQ,fg)$, with $x^s x^t=x^{s+t}$. The sole unit is $(1,1)$.",
+      "id": "multiplication-and-unit",
+      "lean_fragment": "  let identity : AddMonoidAlgebra ℕ ℝ × ℕ := (1, 1)\n  let atom : (AddMonoidAlgebra ℕ ℝ × ℕ) → Prop := fun a =>\n    valid a ∧ a ≠ identity ∧\n    (∀ b c : AddMonoidAlgebra ℕ ℝ × ℕ,\n      valid b → valid c → b * c = a → b = identity ∨ c = identity)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An atom is a nonunit $a$ such that every factorization $a=bc$ with $b,c\\in S^\\sharp$ has a unit factor.",
+      "id": "atoms",
+      "lean_fragment": "  let atom : (AddMonoidAlgebra ℕ ℝ × ℕ) → Prop := fun a =>\n    valid a ∧ a ≠ identity ∧\n    (∀ b c : AddMonoidAlgebra ℕ ℝ × ℕ,\n      valid b → valid c → b * c = a → b = identity ∨ c = identity)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonunit $a\\in S^\\sharp$, let $\\mathsf{L}(a)$ be the set of numbers of factors in all factorizations of $a$ into atoms of $S^\\sharp$.",
+      "id": "length-membership",
+      "lean_fragment": "  let hasLength : (AddMonoidAlgebra ℕ ℝ × ℕ) → ℕ → Prop := fun a n =>\n    ∃ factors : List (AddMonoidAlgebra ℕ ℝ × ℕ),\n      (∀ b ∈ factors, atom b) ∧ factors.prod = a ∧ factors.length = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\mathsf{L}(a)$ an integer interval for every such $a$? Equivalently, for every nonunit $a\\in S^\\sharp$ and all $i,j,k\\in\\mathbb{N}$ with $i\\le j\\le k$, does $i,k\\in\\mathsf{L}(a)$ imply $j\\in\\mathsf{L}(a)$?",
+      "id": "interval-property",
+      "lean_fragment": "  ∀ a : AddMonoidAlgebra ℕ ℝ × ℕ, valid a → a ≠ identity →\n    ∀ i j k : ℕ,\n      hasLength a i → hasLength a k → i ≤ j → j ≤ k → hasLength a j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e7f5d41ce1846dbf51653b1c9e3032e357214cce",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement represents the full reduced skeleton monoid by finitely supported sums and fixed point counts. It expresses interval membership by the existence of a list of atoms at each intermediate length.",
+      "credit": "Juan Antonio Vega Coso posed the interval question in the second version of his paper. He proved atomicity and bounded lengths, exhibited an element with precisely two consecutive lengths, and proved that the full reduced monoid has infinite elasticity.",
+      "motivation": "The shortest and longest atomic factorizations give the endpoints of each nonunit’s length set. The question asks whether those endpoints determine all possible lengths.",
+      "statement": "Let $S^\\sharp$ be the reduced multiplicative monoid of nonempty spectral duality skeletons. For each nonunit $a\\in S^\\sharp$, let $\\mathsf{L}(a)$ be the set of numbers of factors in all factorizations of $a$ into atoms of $S^\\sharp$. Is $\\mathsf{L}(a)$ an integer interval for every such $a$? Equivalently, for every nonunit $a\\in S^\\sharp$ and all $i,j,k\\in\\mathbb{N}$ with $i\\le j\\le k$, does $i,k\\in\\mathsf{L}(a)$ imply $j\\in\\mathsf{L}(a)$?",
+      "title": "Interval Property of Factorization Length Sets in the Reduced Skeleton Monoid"
+    },
+    "zh": {
+      "contribution": "形式化题面以有限支撑的形式和与不动点数组成完整的约化骨架幺半群，并用指定长度的原子列表表达中间长度可达。",
+      "credit": "胡安·安东尼奥·维加·科索在论文第二版提出长度集的区间问题。他证明了原子分解的存在性与长度有界性，给出一例恰有两个相邻分解长度的元素，并证明完整约化幺半群的弹性无限。",
+      "motivation": "同一非单位元的最短与最长原子分解决定长度集的两端。原问考察这两个端点能否确定所有可能的分解长度。",
+      "statement": "设 $S^\\sharp$ 为非空谱对偶骨架的约化乘法幺半群。对每个非单位元 $a\\in S^\\sharp$，设 $\\mathsf{L}(a)$ 为 $a$ 在 $S^\\sharp$ 中所有原子分解的因子个数所成的集合。每个这样的 $\\mathsf{L}(a)$ 都是整数区间吗？等价地，对任意非单位元 $a\\in S^\\sharp$ 和满足 $i\\le j\\le k$ 的 $i,j,k\\in\\mathbb{N}$，若 $i,k\\in\\mathsf{L}(a)$，是否必有 $j\\in\\mathsf{L}(a)$？",
+      "title": "约化骨架幺半群分解长度集的区间性质"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-010611-BE43-ReducedSkeletonFactorizationLengthSetsAreIntervals",
+  "review_scope": {
+    "boundary_cases": "The empty skeleton and the reduced unit are outside the main quantification. Weak inequalities allow singleton intervals and include both attained endpoints.",
+    "correspondence": {
+      "conclusion": "There is an atomic factorization of the same element with the intermediate length.",
+      "correspondence": "The endpoint premises and the intermediate conclusion are applications of one length predicate. Equality of a product to the element is evaluated in the reduced pair representation.",
+      "definitions": "A pair has a nonzero symmetric finite formal sum and an admissible fixed point count. A length is witnessed by a finite list of atoms whose product is the element.",
+      "hypotheses": "The element lies in the reduced monoid and is a nonunit. The endpoint lengths are attained for this element and the proposed length lies weakly between them.",
+      "reviewer": "site-review-yXizC0BHs_6iItmIVU6oej5yz0cWJxZJ98CLBfMq9b4",
+      "scope": "The result to be proved or disproved is the general interval property identified in the second question of item four. The paper states the orbit power case and finite distances separately.",
+      "source_statement": "Section Seven, item four, asks whether all length sets are intervals. The universal clause applies to the full reduced monoid defined earlier in the paper."
+    },
+    "dependencies": "The carrier and its product use Section Two, subsection Two, Definition Two dot Four, Lemma Two dot Five and Theorem Two dot Six. Remark Two dot Seven and Section Four give the reduction and definition of atomic length.",
+    "domains": "Exponents range over the real numbers. Coefficients, the fixed point count and all length indices range over the natural numbers, including zero where admissible.",
+    "nonvacuity": "Proposition Four dot One gives a nonempty finite length set for each nonunit. The example in Theorem Four dot Fifteen has two distinct lengths.",
+    "preparer": "site-publication-e7f5d41ce1846dbf51653b1c9e3032e357214cce",
+    "reviewer": "site-review-yXizC0BHs_6iItmIVU6oej5yz0cWJxZJ98CLBfMq9b4",
+    "source_sha256": "e25d82a05c3c921eb030d8a52e2e5cbe412fdae27bee2d4454189f33b4c69176",
+    "target_digest": "8211ebc77fb2c3c8bbd851b8350a407727bd54cdfcafb790b224bcbe71ab8dbf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan Antonio Vega Coso"
+    ],
+    "locator": "Section Seven, item four, second question, page thirty-three",
+    "path": "README.md",
+    "prior_credit": "Juan Antonio Vega Coso poses the interval question. In Proposition Four dot One he proves atomicity and bounded factorization lengths. In Theorem Four dot Fifteen he gives an element with exactly two consecutive lengths. In Theorem Four dot Eighteen he proves infinite elasticity of the full reduced monoid.",
+    "revision": "e7f5d41ce1846dbf51653b1c9e3032e357214cce",
+    "sha256": "e25d82a05c3c921eb030d8a52e2e5cbe412fdae27bee2d4454189f33b4c69176"
+  },
+  "source_digest": "e25d82a05c3c921eb030d8a52e2e5cbe412fdae27bee2d4454189f33b4c69176",
+  "sources": {
+    "README.md": {
+      "sha256": "e25d82a05c3c921eb030d8a52e2e5cbe412fdae27bee2d4454189f33b4c69176"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let valid : (AddMonoidAlgebra ℕ ℝ × ℕ) → Prop := fun a =>\n    a.1 ≠ 0 ∧\n    (∀ t : ℝ, a.1.coeff t = a.1.coeff (-t)) ∧\n    a.2 ≤ a.1.coeff 0 ∧\n    a.2 % 2 = a.1.coeff 0 % 2\n  let identity : AddMonoidAlgebra ℕ ℝ × ℕ := (1, 1)\n  let atom : (AddMonoidAlgebra ℕ ℝ × ℕ) → Prop := fun a =>\n    valid a ∧ a ≠ identity ∧\n    (∀ b c : AddMonoidAlgebra ℕ ℝ × ℕ,\n      valid b → valid c → b * c = a → b = identity ∨ c = identity)\n  let hasLength : (AddMonoidAlgebra ℕ ℝ × ℕ) → ℕ → Prop := fun a n =>\n    ∃ factors : List (AddMonoidAlgebra ℕ ℝ × ℕ),\n      (∀ b ∈ factors, atom b) ∧ factors.prod = a ∧ factors.length = n\n  ∀ a : AddMonoidAlgebra ℕ ℝ × ℕ, valid a → a ≠ identity →\n    ∀ i j k : ℕ,\n      hasLength a i → hasLength a k → i ≤ j → j ≤ k → hasLength a j\n",
+    "state": "preparing",
+    "target_digest": "8211ebc77fb2c3c8bbd851b8350a407727bd54cdfcafb790b224bcbe71ab8dbf"
+  },
+  "target_id": "proposition"
+}
