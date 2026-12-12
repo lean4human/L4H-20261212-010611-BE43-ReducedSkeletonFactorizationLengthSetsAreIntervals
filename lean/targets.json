@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-010611-BE43-ReducedSkeletonFactorizationLengthSetsAreIntervals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S^\\sharp$ be the reduced multiplicative monoid of nonempty spectral duality skeletons. For each nonunit $a\\in S^\\sharp$, let $\\mathsf{L}(a)$ be the set of numbers of factors in all factorizations of $a$ into atoms of $S^\\sharp$. Is $\\mathsf{L}(a)$ an integer interval for every such $a$? Equivalently, for every nonunit $a\\in S^\\sharp$ and all $i,j,k\\in\\mathbb{N}$ with $i\\le j\\le k$, does $i,k\\in\\mathsf{L}(a)$ imply $j\\in\\mathsf{L}(a)$?",
+          "title": "Interval Property of Factorization Length Sets in the Reduced Skeleton Monoid",
+          "value": "The question asks whether the possible numbers of atoms in a factorization can have gaps. A positive answer would determine each element’s length set from its shortest and longest factorizations."
+        },
+        "zh": {
+          "statement": "设 $S^\\sharp$ 为非空谱对偶骨架的约化乘法幺半群。对每个非单位元 $a\\in S^\\sharp$，设 $\\mathsf{L}(a)$ 为 $a$ 在 $S^\\sharp$ 中所有原子分解的因子个数所成的集合。每个这样的 $\\mathsf{L}(a)$ 都是整数区间吗？等价地，对任意非单位元 $a\\in S^\\sharp$ 和满足 $i\\le j\\le k$ 的 $i,j,k\\in\\mathbb{N}$，若 $i,k\\in\\mathsf{L}(a)$，是否必有 $j\\in\\mathsf{L}(a)$？",
+          "title": "约化骨架幺半群分解长度集的区间性质",
+          "value": "此问关注同一元素的原子分解长度之间是否可能出现空缺。若结论成立，只需知道最短与最长的原子分解长度，就能确定该元素的整个长度集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Juan Antonio Vega Coso"
+        ],
+        "locator": "Section Seven, item four, second question, page thirty-three",
+        "path": "README.md",
+        "prior_credit": "Juan Antonio Vega Coso poses the interval question. In Proposition Four dot One he proves atomicity and bounded factorization lengths. In Theorem Four dot Fifteen he gives an element with exactly two consecutive lengths. In Theorem Four dot Eighteen he proves infinite elasticity of the full reduced monoid.",
+        "revision": "e7f5d41ce1846dbf51653b1c9e3032e357214cce",
+        "sha256": "e25d82a05c3c921eb030d8a52e2e5cbe412fdae27bee2d4454189f33b4c69176"
+      },
+      "state": "preparing",
+      "target_digest": "8211ebc77fb2c3c8bbd851b8350a407727bd54cdfcafb790b224bcbe71ab8dbf"
+    }
+  }
 }
