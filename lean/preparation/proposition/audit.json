@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero exponent is permitted and its symmetry condition is automatic. The zero formal sum is excluded.",
+      "clause": "carrier",
+      "conclusion": "These conditions give the nonzero symmetric formal sums used in the first coordinate of the reduced monoid.",
+      "definitions": "The first coordinate is a finitely supported natural coefficient function on the additive group of real numbers.",
+      "dependencies": "Section Two, subsection Two defines the group semiring, coefficient notation and its nonzero symmetric part.",
+      "hypotheses": "The first coordinate must be nonzero and agree at each exponent and its additive inverse.",
+      "nonvacuity": "The constant formal sum with coefficient two at zero is symmetric and nonzero, and supports admissible fixed point counts.",
+      "quantifiers": "Coefficient symmetry applies to every real exponent, including exponents outside the finite support.",
+      "scope_and_credit": "The carrier is the one in Vega Coso’s original paper, with all real exponents and coefficients in the natural numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero constant coefficient forces zero fixed points. Equality with the constant coefficient is allowed.",
+      "clause": "fixed-point-count",
+      "conclusion": "The inequality and parity encode the existence of a natural number of two point orbits of ratio zero.",
+      "definitions": "The second coordinate is a natural number and the constant coefficient is the coefficient at real exponent zero.",
+      "dependencies": "Definition Two dot Four gives the same bounds and parity using the fixed point and zero ratio orbit counts.",
+      "hypotheses": "The fixed point count is at most the constant coefficient and their remainders on division by two agree.",
+      "nonvacuity": "The constant formal sum with value two permits zero fixed points and also permits two fixed points.",
+      "quantifiers": "Both fixed point constraints apply to every admissible pair, including pairs tested as factors.",
+      "scope_and_credit": "The model retains the fixed point coordinate and includes every count permitted by Vega Coso’s definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A factor with zero fixed points gives a zero second coordinate while the product of nonzero first coordinates stays nonzero.",
+      "clause": "multiplication-and-unit",
+      "conclusion": "The Lean identity is the constant formal sum one with fixed point count one. Its factor products use the pair multiplication.",
+      "definitions": "The pair product multiplies each coordinate separately. Multiplying monomials adds real exponents in the first coordinate.",
+      "dependencies": "Definition Two dot Four and Lemma Two dot Five give the product and closure. Theorem Two dot Six and Remark Two dot Seven justify the reduced representative.",
+      "hypotheses": "The paper identifies nonempty skeletons by degree, formal sum and fixed point count, then removes the degree via units.",
+      "nonvacuity": "The representative of a one point skeleton is admissible and acts by the identity in both coordinates.",
+      "quantifiers": "The product applies to every pair of admissible elements and underlies the products of all lists of atom factors.",
+      "scope_and_credit": "The multiplication and unit come from Vega Coso’s identification and reduction of the nonempty skeleton monoid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit itself is excluded from atomhood. A product by the unit is allowed in the universal test.",
+      "clause": "atoms",
+      "conclusion": "Whenever the product of the two candidate factors equals the element, one candidate equals the unit.",
+      "definitions": "A valid nonunit is an atom when every two factor decomposition contains the unique reduced unit.",
+      "dependencies": "Section Four defines irreducibles as nonunits that cannot be written as a product of two nonunits.",
+      "hypotheses": "The tested element is valid and distinct from the unit, and both potential factors must be valid.",
+      "nonvacuity": "The source supplies atoms with two sites, since the number of sites is multiplicative and each nonunit has at least two.",
+      "quantifiers": "The atom test quantifies over every pair of valid factors in the full reduced monoid.",
+      "scope_and_credit": "The factor test uses the full source monoid and allows admissible factors with any fixed point count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is the unit and cannot witness a length for a nonunit. Reordering a list preserves its product and length.",
+      "clause": "length-membership",
+      "conclusion": "The numbers for which such a list exists are exactly the lengths considered in the source.",
+      "definitions": "A list represents a finite factorization. Its natural length counts factors, including repeated occurrences of an atom.",
+      "dependencies": "Section Four treats equivalent factorizations up to units and ordering, while subsection Four dot One counts the factors.",
+      "hypotheses": "Every list entry satisfies the full atom predicate and the ordered product of the list equals the specified element.",
+      "nonvacuity": "Proposition Four dot One supplies at least one atomic factorization for every nonunit and bounds its length.",
+      "quantifiers": "Membership at a natural length asks for some list of atoms whose product is the given element.",
+      "scope_and_credit": "The list representation records length membership in the author’s reduced monoid, where all unit representatives have collapsed to the identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton length set satisfies the target. When the middle length equals one endpoint, that endpoint witness suffices.",
+      "clause": "interval-property",
+      "conclusion": "The intermediate length has an atomic factorization witness for that element, which is the positive direction of the author’s question.",
+      "definitions": "An integer interval contains each integer between any two of its members. Natural numbers suffice because lengths are positive.",
+      "dependencies": "The length and atom definitions specify the predicates. Proposition Four dot One lets interval closure be read as containing every integer from the minimum to the maximum.",
+      "hypotheses": "The two endpoint lengths have atomic factorization witnesses for the very same nonunit and bound the proposed intermediate length.",
+      "nonvacuity": "Proposition Four dot One gives nonempty finite length sets, and Theorem Four dot Fifteen exhibits an element with two distinct lengths.",
+      "quantifiers": "The target ranges over every admissible nonunit and every triple of natural numbers in weakly increasing order.",
+      "scope_and_credit": "Vega Coso asks this universal interval question in Section Seven, item four. The orbit power question and the distance question have their own statements.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d68b79b3516280f5f6c87c7215683cffb9c5622d4405769a82453199d8716b74",
+  "repository": "lean4human/L4H-20261212-010611-BE43-ReducedSkeletonFactorizationLengthSetsAreIntervals",
+  "reviewer_operation": "site-review-yXizC0BHs_6iItmIVU6oej5yz0cWJxZJ98CLBfMq9b4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original author asks whether all length sets are intervals in Section Seven, item four, on page thirty-three of version two. The frozen definitions and formula cover the reduced nonempty skeleton carrier, the two admissibility conditions for fixed point counts, its product and unit, atomhood, and every pair of attained endpoint lengths with an intermediate natural number. Atomicity and bounded lengths in Proposition Four dot One justify the interval interpretation. The adjacent orbit power and finite distance questions are separately stated claims.",
+  "source_digest": "e25d82a05c3c921eb030d8a52e2e5cbe412fdae27bee2d4454189f33b4c69176",
+  "target_id": "proposition"
+}
