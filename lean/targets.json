@@ -24,6 +24,30 @@
           "value": "此问关注同一元素的原子分解长度之间是否可能出现空缺。若结论成立，只需知道最短与最长的原子分解长度，就能确定该元素的整个长度集。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty skeleton and the reduced unit are outside the main quantification. Weak inequalities allow singleton intervals and include both attained endpoints.",
+        "correspondence": {
+          "conclusion": "There is an atomic factorization of the same element with the intermediate length.",
+          "correspondence": "The endpoint premises and the intermediate conclusion are applications of one length predicate. Equality of a product to the element is evaluated in the reduced pair representation.",
+          "definitions": "A pair has a nonzero symmetric finite formal sum and an admissible fixed point count. A length is witnessed by a finite list of atoms whose product is the element.",
+          "hypotheses": "The element lies in the reduced monoid and is a nonunit. The endpoint lengths are attained for this element and the proposed length lies weakly between them.",
+          "reviewer": "site-review-yXizC0BHs_6iItmIVU6oej5yz0cWJxZJ98CLBfMq9b4",
+          "scope": "The result to be proved or disproved is the general interval property identified in the second question of item four. The paper states the orbit power case and finite distances separately.",
+          "source_statement": "Section Seven, item four, asks whether all length sets are intervals. The universal clause applies to the full reduced monoid defined earlier in the paper."
+        },
+        "dependencies": "The carrier and its product use Section Two, subsection Two, Definition Two dot Four, Lemma Two dot Five and Theorem Two dot Six. Remark Two dot Seven and Section Four give the reduction and definition of atomic length.",
+        "domains": "Exponents range over the real numbers. Coefficients, the fixed point count and all length indices range over the natural numbers, including zero where admissible.",
+        "evidence": {
+          "audit_sha256": "788b5247c4deda00fc12f78bea8ec86f1255cb4145d3f696def16ef24fb34f78",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d68b79b3516280f5f6c87c7215683cffb9c5622d4405769a82453199d8716b74"
+        },
+        "nonvacuity": "Proposition Four dot One gives a nonempty finite length set for each nonunit. The example in Theorem Four dot Fifteen has two distinct lengths.",
+        "preparer": "site-publication-e7f5d41ce1846dbf51653b1c9e3032e357214cce",
+        "reviewer": "site-review-yXizC0BHs_6iItmIVU6oej5yz0cWJxZJ98CLBfMq9b4",
+        "source_sha256": "e25d82a05c3c921eb030d8a52e2e5cbe412fdae27bee2d4454189f33b4c69176",
+        "target_digest": "8211ebc77fb2c3c8bbd851b8350a407727bd54cdfcafb790b224bcbe71ab8dbf"
+      },
       "source": {
         "authors": [
           "Juan Antonio Vega Coso"
@@ -34,7 +58,7 @@
         "revision": "e7f5d41ce1846dbf51653b1c9e3032e357214cce",
         "sha256": "e25d82a05c3c921eb030d8a52e2e5cbe412fdae27bee2d4454189f33b4c69176"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8211ebc77fb2c3c8bbd851b8350a407727bd54cdfcafb790b224bcbe71ab8dbf"
     }
   }
